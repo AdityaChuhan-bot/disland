@@ -19,7 +19,7 @@ class SmartIslandSettingsTest {
         assertEquals(148f, settings.width)
         assertEquals(40f, settings.height)
         assertEquals(0f, settings.xOffset)
-        assertEquals(6f, settings.yOffset)
+        assertEquals(14f, settings.yOffset)
         assertEquals(24f, settings.cornerRadius)
         assertEquals(1f, settings.opacity)
         assertEquals(true, settings.showNotificationActions)
