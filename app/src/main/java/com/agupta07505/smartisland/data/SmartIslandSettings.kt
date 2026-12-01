@@ -15,7 +15,7 @@ data class SmartIslandSettings(
     val width: Float = 148f,
     val height: Float = 40f,
     val xOffset: Float = 0f,
-    val yOffset: Float = 6f,
+    val yOffset: Float = 14f,
     val cornerRadius: Float = 24f,
     val opacity: Float = 1f,
     val batteryColor: Long = 0xFF10B981L,
