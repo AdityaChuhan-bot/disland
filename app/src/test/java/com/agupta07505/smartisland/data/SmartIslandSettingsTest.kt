@@ -16,11 +16,11 @@ class SmartIslandSettingsTest {
     fun testDefaultSettings() {
         val settings = SmartIslandSettings.Default
         assertEquals(false, settings.enabled)
-        assertEquals(112f, settings.width)
-        assertEquals(34f, settings.height)
+        assertEquals(148f, settings.width)
+        assertEquals(40f, settings.height)
         assertEquals(0f, settings.xOffset)
-        assertEquals(12f, settings.yOffset)
-        assertEquals(22f, settings.cornerRadius)
+        assertEquals(6f, settings.yOffset)
+        assertEquals(24f, settings.cornerRadius)
         assertEquals(1f, settings.opacity)
         assertEquals(true, settings.showNotificationActions)
         assertEquals(true, settings.hideFromNotificationShade)
