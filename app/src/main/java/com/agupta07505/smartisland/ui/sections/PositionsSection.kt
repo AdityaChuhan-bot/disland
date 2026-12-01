@@ -186,7 +186,7 @@ fun PositionsSection(
                                         width = 148f,
                                         height = 40f,
                                         xOffset = 0f,
-                                        yOffset = 6f
+                                        yOffset = 14f
                                     )
                                     repository.setCornerRadius(24f)
                                 }
