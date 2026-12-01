@@ -173,7 +173,7 @@ fun PositionsSection(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
-                        val isCenterSelected = !settings.pinchNotchEnabled && abs(settings.xOffset) < 5f && abs(settings.width - 112f) < 8f
+                        val isCenterSelected = !settings.pinchNotchEnabled && abs(settings.xOffset) < 5f && abs(settings.width - 148f) < 8f
                         PresetCardItem(
                             title = stringResource(R.string.preset_center_hole),
                             subtitle = stringResource(R.string.preset_center_hole_desc),
@@ -183,12 +183,12 @@ fun PositionsSection(
                                 scope.launch {
                                     repository.setPinchNotchEnabled(false)
                                     repository.setPosition(
-                                        width = 112f,
-                                        height = 34f,
+                                        width = 148f,
+                                        height = 40f,
                                         xOffset = 0f,
-                                        yOffset = 10f
+                                        yOffset = 6f
                                     )
-                                    repository.setCornerRadius(20f)
+                                    repository.setCornerRadius(24f)
                                 }
                                 Toast.makeText(context, context.getString(R.string.toast_applied_center_preset), Toast.LENGTH_SHORT).show()
                             },
@@ -1188,3 +1188,4 @@ private fun PresetCardItem(
         }
     }
 }
+
