@@ -192,8 +192,9 @@ fun IslandOverlayView(
         settings.xOffset.dp
     }
     val collapsedSecondaryOffset = settings.xOffset.dp + (effectiveCollapsedWidth + compactGap) / 2f
-    val hasHardwareNotch = remember { CameraCutoutDetector.hasHardwareNotch(context) }
-    val isNotchActive = settings.pinchNotchEnabled || hasHardwareNotch
+    // A hardware camera cutout may guide placement, but must not reshape the overlay
+    // into a notch. Only the explicit pinch-notch setting opts into that appearance.
+    val isNotchActive = settings.pinchNotchEnabled
     val effectiveCollapsedY = if (isFullWidth) settings.yOffset.dp else 0.dp
     val expandedTopOffset = settings.expandedTopMargin.dp
     val isIdleHiding = settings.hideWhenIdle && notifications.isEmpty()
@@ -1108,4 +1109,5 @@ private fun DrawScope.drawShapeOutline(
         is Outline.Generic -> drawPath(path = outline.path, color = color, style = style)
     }
 }
+
 

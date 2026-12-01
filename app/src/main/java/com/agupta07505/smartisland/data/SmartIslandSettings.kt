@@ -9,11 +9,14 @@ package com.agupta07505.smartisland.data
 
 data class SmartIslandSettings(
     val enabled: Boolean = false,
-    val width: Float = 112f,
-    val height: Float = 34f,
+    // A visibly floating, centered pill that does not need to mimic the camera cutout.
+    // These dimensions are comfortable on the Moto G85's high-density display and remain
+    // density-independent on other devices.
+    val width: Float = 148f,
+    val height: Float = 40f,
     val xOffset: Float = 0f,
-    val yOffset: Float = 12f,
-    val cornerRadius: Float = 22f,
+    val yOffset: Float = 14f,
+    val cornerRadius: Float = 24f,
     val opacity: Float = 1f,
     val batteryColor: Long = 0xFF10B981L,
     val notificationDotColor: Long = 0xFF2563EBL,
@@ -280,3 +283,4 @@ data class SmartIslandSettings(
         }
     }
 }
+

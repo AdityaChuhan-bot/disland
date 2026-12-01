@@ -153,34 +153,42 @@ class SmartIslandSettingsRepository(private val context: Context) {
         }
         .map { prefs ->
             val defaults = SmartIslandSettings.Default
+            // Upgrade the old stock cutout-sized setup to a detached pill. This
+            // targets only the prior near-default layout, preserving custom layouts.
+            val legacyCutoutLayout = prefs[Keys.PinchNotchEnabled] != true &&
+                (prefs[Keys.Width] ?: defaults.width) in 108f..116f &&
+                (prefs[Keys.Height] ?: defaults.height) in 32f..36f &&
+                (prefs[Keys.XOffset] ?: defaults.xOffset) in -5f..5f &&
+                (prefs[Keys.YOffset] ?: defaults.yOffset) in -2f..12f &&
+                (prefs[Keys.CornerRadius] ?: defaults.cornerRadius) in 16f..24f
             SmartIslandSettings(
                 enabled = prefs[Keys.Enabled] ?: defaults.enabled,
                 width = validDimension(
-                    prefs[Keys.Width],
+                    if (legacyCutoutLayout) defaults.width else prefs[Keys.Width],
                     defaults.width,
                     SmartIslandSettings.MIN_WIDTH,
                     SmartIslandSettings.MAX_WIDTH
                 ),
                 height = validDimension(
-                    prefs[Keys.Height],
+                    if (legacyCutoutLayout) defaults.height else prefs[Keys.Height],
                     defaults.height,
                     SmartIslandSettings.MIN_HEIGHT,
                     SmartIslandSettings.MAX_HEIGHT
                 ),
                 xOffset = validDimension(
-                    prefs[Keys.XOffset],
+                    if (legacyCutoutLayout) defaults.xOffset else prefs[Keys.XOffset],
                     defaults.xOffset,
                     SmartIslandSettings.MIN_X_OFFSET,
                     SmartIslandSettings.MAX_X_OFFSET
                 ),
                 yOffset = validDimension(
-                    prefs[Keys.YOffset],
+                    if (legacyCutoutLayout) defaults.yOffset else prefs[Keys.YOffset],
                     defaults.yOffset,
                     SmartIslandSettings.MIN_Y_OFFSET,
                     SmartIslandSettings.MAX_Y_OFFSET
                 ),
                 cornerRadius = validDimension(
-                    prefs[Keys.CornerRadius],
+                    if (legacyCutoutLayout) defaults.cornerRadius else prefs[Keys.CornerRadius],
                     defaults.cornerRadius,
                     SmartIslandSettings.MIN_CORNER_RADIUS,
                     SmartIslandSettings.MAX_CORNER_RADIUS
@@ -1168,3 +1176,4 @@ class SmartIslandSettingsRepository(private val context: Context) {
         val VALID_LOCK_SCREEN_PRIVACY_VALUES = setOf("AppIconOnly", "FullContent")
     }
 }
+
